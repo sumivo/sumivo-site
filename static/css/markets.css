@@ -1,0 +1,90 @@
+/* ---- Stock market close pages (loaded with mf.css and jobs.css on /markets/) ---- */
+.mk-cards { margin-top: 18px; }
+.mk-cards .mf-stat small { white-space: normal; }
+.mf-head .mk-cards .mf-stat.big .up, .mf-head .mk-cards .mf-stat.big .down { color: #fff; }
+
+/* Chart: one index at a time, picked with the segmented controls */
+.mk-controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin: 4px 0 6px; }
+.mk-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+.mk-seg button { border: 0; background: none; font: inherit; font-size: .86rem; font-weight: 600; color: var(--muted);
+  padding: 7px 12px; cursor: pointer; min-height: 36px; }
+.mk-seg button + button { border-left: 1px solid var(--line); }
+.mk-seg button[aria-pressed="true"] { background: var(--accent-light); color: var(--accent-dark); }
+.mk-seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.mk-plot { position: relative; touch-action: pan-y; }
+.mf-chart.mk-js .ytick, .mf-chart.mk-js .xtick { font-size: 11px; }
+.mk-plot .hair { stroke: #94a3b8; stroke-width: 1; }
+.mk-tip { position: absolute; top: 6px; pointer-events: none; background: #0f172a; color: #fff; border-radius: 8px;
+  padding: 6px 10px; font-size: .82rem; line-height: 1.35; white-space: nowrap; box-shadow: var(--shadow); }
+.mk-tip b { font-variant-numeric: tabular-nums; }
+
+/* Sectors: diverging bars around a 0% centre line, value printed beside each bar */
+.mk-bars { list-style: none; margin: 0; padding: 0; }
+.mk-bars li { display: grid; grid-template-columns: minmax(110px, 160px) 1fr 92px; gap: 12px; align-items: center; padding: 5px 0; }
+.mk-bar-name { font-weight: 600; font-size: .92rem; }
+.mk-bar-track { position: relative; height: 14px; background: linear-gradient(#cbd5e1, #cbd5e1) center / 1px 100% no-repeat; }
+.mk-bar { position: absolute; top: 2px; height: 10px; }
+.mk-bar.up { background: #10b981; border-radius: 0 4px 4px 0; }
+.mk-bar.down { background: #ef4444; border-radius: 4px 0 0 4px; }
+.mk-bar-val { text-align: right; font-size: .9rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Breadth: one stacked bar, 2px surface gaps between segments */
+.mk-breadth { display: flex; gap: 2px; height: 16px; border-radius: 4px; overflow: hidden; margin: 6px 0 10px; }
+.mk-breadth span { display: block; min-width: 2px; }
+.mk-adv { background: #10b981; }
+.mk-dec { background: #ef4444; }
+.mk-unch { background: #cbd5e1; }
+.mk-breadth-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; font-size: .92rem; }
+.mk-key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.mk-extremes { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 16px; }
+.mk-extremes h3 { font-size: 1rem; margin: 0 0 6px; }
+.mk-syms { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.mk-syms span { background: var(--soft); border-radius: 6px; padding: 3px 8px; font-size: .84rem; font-weight: 600; }
+.mk-syms small { font-weight: 600; }
+
+.mk-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.mk-fx { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 12px 16px; box-shadow: var(--shadow); }
+.mk-fx .ic { color: var(--accent); flex: none; }
+.mk-filter { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 4px 14px; max-width: 420px; margin-bottom: 12px; }
+.mk-filter:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(99,102,241,.15); }
+.mk-filter > .ic { color: #94a3b8; width: 18px; height: 18px; flex: none; }
+.mk-filter input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; padding: 9px 2px; background: transparent; }
+.mk-all { max-height: 560px; overflow-y: auto; }
+.mk-days { list-style: none; margin: 0; padding: 0; columns: 3 220px; column-gap: 24px; }
+.mk-days li { padding: 4px 0; break-inside: avoid; font-size: .92rem; }
+.mk-days li[aria-current] a { font-weight: 700; color: var(--text); }
+.mk-nav { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 16px; }
+.mk-nav a { font-weight: 600; }
+
+@media (max-width: 700px) {
+  .mk-two, .mk-extremes { grid-template-columns: 1fr; }
+  .mk-bars li { grid-template-columns: 96px 1fr 84px; gap: 8px; }
+}
+@media (forced-colors: active) {
+  .mk-bar, .mk-breadth span, .mk-key { forced-color-adjust: none; border: 1px solid CanvasText; }
+}
+
+/* Mandi prices (templates/mandi_*.html reuse the markets styles) */
+.md-filter { max-width: 520px; }
+.md-filter .md-count { flex: none; }
+.mf-table td small { display: block; color: #64748b; font-size: .8em; }
+.md-markets { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+.md-markets dt { font-weight: 600; }
+.md-markets dd { margin: 0; color: #475569; }
+@media (max-width: 640px) { .md-markets { grid-template-columns: 1fr; } .md-markets dd { margin-bottom: 8px; } }
+
+/* Gold and silver rates (templates/gold_rate.html): jewellery price calculator */
+.bu-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px; }
+.bu-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .9rem; }
+.bu-form input, .bu-form select { font: inherit; font-weight: 400; border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 12px;
+  background: #fff; min-height: 42px; min-width: 0; }
+.bu-form input:focus, .bu-form select:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(99,102,241,.15); }
+.bu-pair { display: flex; gap: 8px; }
+.bu-pair input { flex: 1 1 70px; width: 70px; }
+.bu-pair select { flex: 1 1 auto; }
+.bu-out { display: grid; grid-template-columns: max-content auto; gap: 6px 24px; margin: 16px 0 8px; max-width: 420px; }
+.bu-out dt { color: var(--muted); }
+.bu-out dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.bu-out .bu-total { font-size: 1.3rem; color: var(--text); }
+@media (max-width: 700px) { .bu-form { grid-template-columns: 1fr; } }
