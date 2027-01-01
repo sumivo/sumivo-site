@@ -1,0 +1,79 @@
+/* ---- IFSC pages (loaded with mf.css on /ifsc/) ---- */
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .02em; }
+.ifsc-lookup, .pin-lookup { max-width: 640px; margin-top: 18px; }
+.pin-lookup input { font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+.pin-lookup input::placeholder { letter-spacing: 0; }
+.ifsc-lookup input { text-transform: uppercase; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .04em; }
+.ifsc-lookup input::placeholder { text-transform: none; font-family: inherit; letter-spacing: 0; }
+.ifsc-result { max-width: 640px; margin-top: 14px; }
+.ifsc-msg { margin: 0; padding: 12px 16px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.ifsc-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 20px; }
+.ifsc-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.ifsc-card-head p { margin: 0; }
+.ifsc-card-head h2 { margin: 2px 0 10px; font-size: 1.3rem; }
+.ifsc-dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 4px 0 10px; }
+.ifsc-dl dt { color: var(--muted); font-size: .85rem; font-weight: 650; padding-top: 2px; }
+.ifsc-dl dd { margin: 0; overflow-wrap: anywhere; }
+.ifsc-pay { display: inline-block; font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin: 0 6px 4px 0; }
+.ifsc-pay.yes { background: #ecfdf5; color: #047857; }
+.ifsc-pay.no { background: #f1f5f9; color: #94a3b8; text-decoration: line-through; }
+
+.ifsc-code { font: 600 .92rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .03em; color: var(--accent-dark);
+  background: var(--accent-light); border: 0; border-radius: 6px; padding: 4px 8px; cursor: pointer; white-space: nowrap; position: relative; }
+.ifsc-code:hover { background: #e0e7ff; }
+.ifsc-code:focus-visible { outline: 3px solid #a5b4fc; }
+.ifsc-code.big { font-size: 1.15rem; padding: 8px 12px; }
+.ifsc-code.copied::after { content: "Copied"; position: absolute; left: 50%; top: -30px; transform: translateX(-50%); font: 600 .75rem system-ui, sans-serif;
+  background: #0f172a; color: #fff; padding: 4px 8px; border-radius: 6px; letter-spacing: 0; }
+
+.ifsc-finder { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; max-width: 640px; margin-top: 14px; }
+.ifsc-finder .field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 200px; min-width: 0; }
+.ifsc-finder .field span { font-size: .8rem; font-weight: 650; color: var(--muted); }
+.ifsc-finder select { font: inherit; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: var(--text); width: 100%; }
+.ifsc-finder .btn { margin: 0; }
+.ifsc-finder .btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+.ifsc-banks, .ifsc-states { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.ifsc-type { font-size: 1.05rem !important; }
+.ifsc-group { border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; margin: 10px 0; }
+.ifsc-group summary { cursor: pointer; padding: 12px 16px; list-style-position: inside; }
+.ifsc-group[open] summary { border-bottom: 1px solid var(--line); }
+.ifsc-list { columns: 3 240px; column-gap: 24px; margin: 0; padding: 12px 16px 14px 32px; }
+.ifsc-list li { break-inside: avoid; padding: 2px 0; }
+.ifsc-list a { text-decoration: none; }
+.ifsc-list a:hover { text-decoration: underline; }
+
+.ifsc-filter { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 4px 14px; max-width: 560px; }
+.ifsc-filter:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(99,102,241,.15); }
+.ifsc-filter > .ic { color: #94a3b8; width: 18px; height: 18px; flex: none; }
+.ifsc-filter input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; padding: 9px 2px; background: transparent; }
+.ifsc-count { white-space: nowrap; }
+.ifsc-dists { margin: 14px 0 4px; }
+.ifsc-jump { margin-top: 14px; }
+.ifsc-jump .ifsc-dists { margin: 0; padding: 12px 16px 14px; max-height: 320px; overflow-y: auto; }
+.ifsc-dists .chip .muted { font-size: .8em; }
+.ifsc-district { margin-top: 22px; scroll-margin-top: 16px; }
+.ifsc-district h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.ifsc-table td { vertical-align: middle; }
+.ifsc-table td:nth-child(3) { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
+.ifsc-table td small { display: block; color: var(--muted); font-size: .8rem; font-weight: 400; margin-top: 2px; max-width: 52ch; }
+.ifsc-dists .chip.here { border-color: #c7d2fe; }
+.ifsc-pager { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 24px 0 8px; }
+.ifsc-pager .btn { margin: 0; }
+.btn.ghost { background: #fff; color: var(--accent-dark); border: 1px solid #c7d2fe; }
+.btn.ghost:hover { background: var(--accent-light); color: var(--accent-dark); }
+.ifsc-faq h3 { font-size: 1.02rem; margin: 1.1em 0 .3em; }
+.ifsc-faq p { margin: 0; }
+.ifsc-faq code { background: var(--soft); padding: 1px 6px; border-radius: 5px; }
+@media (max-width: 600px) {
+  .ifsc-dl { grid-template-columns: 1fr; gap: 0; }
+  .ifsc-dl dt { margin-top: 8px; }
+  .ifsc-table th, .ifsc-table td { padding: 9px 10px; }
+  .ifsc-table th:nth-child(n+3), .ifsc-table td:nth-child(n+3) { display: none; }
+}
+
+/* ---- Pincode pages (share the IFSC styles) ---- */
+.pin-head { margin: 4px 0 6px; font-weight: 650; }
+.pin-offices { margin: 0 0 10px; padding-left: 20px; columns: 2 220px; column-gap: 24px; }
+.pin-offices li { break-inside: avoid; padding: 2px 0; }
+.pin-table td:nth-child(3), .pin-table td:nth-child(4) { white-space: nowrap; font-family: inherit; }
